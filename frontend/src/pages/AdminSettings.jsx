@@ -203,25 +203,55 @@ const AdminSettings = () => {
             )}
 
             <style>{`
-        .admin-settings-page { padding-top: 2rem; }
-        .page-header { padding: 2rem; margin-bottom: 2rem; }
-        .tabs { display: flex; gap: 1rem; padding: 1rem; margin-bottom: 2rem; }
-        .tabs button { padding: 0.75rem 1.5rem; border: none; background: rgba(255,255,255,0.1); color: white; border-radius: 0.5rem; cursor: pointer; font-weight: 600; }
-        .tabs button.active { background: var(--primary); }
-        .settings-section { padding: 2rem; }
-        .settings-form { max-width: 500px; }
-        .form-group { margin-bottom: 1.5rem; }
-        .form-group label { display: block; margin-bottom: 0.5rem; font-weight: 600; color: #cbd5e1; }
-        .form-group input[type="text"], .form-group input[type="email"], .form-group input[type="password"] { 
-            width: 100%; 
-            padding: 0.75rem; 
-            border: 1px solid rgba(255,255,255,0.2); 
-            border-radius: 0.5rem; 
-            background: rgba(30,41,59,0.6); 
-            color: white; 
+        .admin-settings-page { padding-top: 2rem; padding-bottom: 4rem; }
+        .page-header { 
+            padding: 3.5rem; margin-bottom: 4rem; border-radius: 2.5rem; 
+            background: rgba(255, 255, 255, 0.5) !important;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            box-shadow: 0 40px 100px -20px rgba(15, 23, 42, 0.05);
         }
-        .checkbox-group label { display: flex; align-items: center; gap: 0.5rem; cursor: pointer; }
-        .checkbox-group input[type="checkbox"] { width: auto; cursor: pointer; }
+        .page-header h1 { color: var(--slate-900); font-weight: 800; letter-spacing: -1px; }
+        .page-header p { color: #64748b; font-size: 1.1rem; }
+
+        .tabs { display: flex; gap: 1.5rem; padding: 1rem; margin-bottom: 3rem; background: rgba(255, 255, 255, 0.7) !important; border-radius: 99px; max-width: fit-content; border: 1px solid rgba(0, 0, 0, 0.05); box-shadow: 0 10px 20px -5px rgba(15, 23, 42, 0.05); }
+        .tabs button { padding: 1rem 2.5rem; border: none; background: transparent; color: #64748b; border-radius: 99px; cursor: pointer; font-weight: 800; font-size: 0.95rem; text-transform: uppercase; letter-spacing: 1px; transition: all 0.3s; }
+        .tabs button.active { background: var(--emerald); color: white; box-shadow: 0 10px 20px -10px rgba(16, 185, 129, 0.5); }
+        .tabs button:not(.active):hover { color: var(--emerald); background: rgba(16, 185, 129, 0.05); }
+
+        .settings-section { 
+            padding: 3rem; border-radius: 3rem; 
+            background: rgba(255, 255, 255, 0.7) !important;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            box-shadow: 0 20px 40px -10px rgba(15, 23, 42, 0.05);
+        }
+        .settings-section h3 { margin-bottom: 2.5rem; color: var(--slate-900); font-weight: 800; font-size: 1.6rem; letter-spacing: -0.5px; border-bottom: 3px solid var(--emerald); display: inline-block; padding-bottom: 0.5rem; }
+        
+        .settings-form { max-width: 600px; }
+        .form-group { margin-bottom: 2rem; }
+        label { display: block; margin-bottom: 0.8rem; font-weight: 700; color: #64748b; font-size: 0.95rem; text-transform: uppercase; letter-spacing: 0.5px; }
+        
+        input[type="text"], input[type="email"], input[type="password"] { 
+            width: 100%; 
+            padding: 1.1rem; 
+            border: 1px solid rgba(0, 0, 0, 0.05); 
+            border-radius: 1.2rem; 
+            background: rgba(255, 255, 255, 0.8); 
+            color: var(--slate-800); 
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+        input:focus {
+            outline: none;
+            border-color: var(--emerald);
+            background: white;
+            box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.08);
+        }
+
+        .checkbox-group { display: flex; flex-direction: column; gap: 1.25rem; margin-top: 1rem; }
+        .checkbox-group label { display: flex; align-items: center; gap: 1rem; cursor: pointer; text-transform: none; font-size: 1.05rem; color: var(--slate-800); }
+        .checkbox-group input[type="checkbox"] { width: 22px; height: 22px; cursor: pointer; accent-color: var(--emerald); }
+        
+        .btn-primary { padding: 1.1rem 2.5rem; font-weight: 800; border-radius: 99px; font-size: 1rem; margin-top: 1rem; }
       `}</style>
         </div>
     );

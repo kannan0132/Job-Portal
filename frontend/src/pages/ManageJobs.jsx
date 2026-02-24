@@ -88,20 +88,37 @@ const ManageJobs = () => {
             </div>
 
             <style>{`
-        .manage-jobs-page { padding-top: 2rem; }
-        .page-header { padding: 2rem; margin-bottom: 2rem; }
-        .jobs-table-container { overflow-x: auto; padding: 1rem; }
+        .manage-jobs-page { padding-top: 2rem; padding-bottom: 4rem; color: var(--slate-800); }
+        .page-header { 
+            padding: 3rem; margin-bottom: 3rem; border-radius: 2rem; 
+            background: rgba(255, 255, 255, 0.5) !important;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            box-shadow: 0 40px 100px -20px rgba(15, 23, 42, 0.05);
+        }
+        .page-header h1 { color: var(--slate-900); font-weight: 800; letter-spacing: -1px; }
+        .page-header p { color: #64748b; font-size: 1.1rem; }
+        
+        .jobs-table-container { 
+            padding: 2rem; border-radius: 2.5rem; overflow: hidden; 
+            background: rgba(255, 255, 255, 0.7) !important;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            box-shadow: 0 20px 40px -10px rgba(15, 23, 42, 0.05);
+        }
         .jobs-table { width: 100%; border-collapse: collapse; }
-        .jobs-table th, .jobs-table td { text-align: left; padding: 1.25rem 1rem; border-bottom: 1px solid #f1f5f9; }
-        .jobs-table th { color: var(--gray); font-weight: 600; text-transform: uppercase; font-size: 0.8rem; }
+        .jobs-table th, .jobs-table td { text-align: left; padding: 1.5rem 1rem; border-bottom: 1px solid rgba(0, 0, 0, 0.05); }
+        .jobs-table th { color: #64748b; font-weight: 700; text-transform: uppercase; font-size: 0.85rem; letter-spacing: 1px; }
+        .jobs-table td { color: var(--slate-800); font-size: 1rem; }
+        .jobs-table td strong { color: var(--slate-900); font-weight: 800; font-size: 1.1rem; }
         
-        .status-badge { padding: 0.25rem 0.75rem; border-radius: 99px; font-size: 0.85rem; font-weight: 600; }
-        .status-badge.open { background: #dcfce7; color: #166534; }
-        .status-badge.closed { background: #fee2e2; color: #991b1b; }
+        .status-badge { padding: 0.4rem 1rem; border-radius: 99px; font-size: 0.8rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px; }
+        .status-badge.open { background: rgba(16, 185, 129, 0.08); color: var(--emerald); border: 1px solid rgba(16, 185, 129, 0.1); }
+        .status-badge.closed { background: rgba(239, 68, 68, 0.08); color: #ef4444; border: 1px solid rgba(239, 68, 68, 0.1); }
         
-        .actions-cell { display: flex; gap: 1rem; }
-        .btn-link { color: var(--primary); font-weight: 600; }
-        .btn-delete { background: none; border: none; color: var(--error); font-weight: 600; cursor: pointer; }
+        .actions-cell { display: flex; gap: 1.5rem; align-items: center; }
+        .btn-link { color: var(--emerald); font-weight: 800; text-decoration: none; transition: all 0.3s; font-size: 0.95rem; }
+        .btn-link:hover { color: var(--amethyst); }
+        .btn-delete { background: none; border: none; color: #ef4444; font-weight: 800; cursor: pointer; transition: all 0.3s; opacity: 0.7; font-size: 0.95rem; }
+        .btn-delete:hover { opacity: 1; transform: scale(1.05); color: #dc2626; }
       `}</style>
         </div>
     );

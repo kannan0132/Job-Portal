@@ -116,10 +116,10 @@ const AdminDashboard = () => {
                     <div className="chart-container" style={{ height: '200px' }}>
                         <ResponsiveContainer width="100%" height="100%">
                             <BarChart data={appStatusData}>
-                                <CartesianGrid strokeDasharray="3 3" stroke="#ffffff20" />
-                                <XAxis dataKey="name" stroke="#cbd5e1" fontSize={12} />
-                                <YAxis stroke="#cbd5e1" />
-                                <Tooltip contentStyle={{ backgroundColor: '#1e293b', border: 'none' }} />
+                                <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
+                                <XAxis dataKey="name" stroke="#64748b" fontSize={12} />
+                                <YAxis stroke="#64748b" />
+                                <Tooltip contentStyle={{ backgroundColor: 'rgba(255, 255, 255, 0.9)', border: '1px solid rgba(0,0,0,0.05)', borderRadius: '1rem', color: '#1e293b' }} />
                                 <Bar dataKey="value" fill="#8884d8">
                                     {appStatusData.map((entry, index) => (
                                         <Cell key={`cell-${index}`} fill={entry.color} />
@@ -186,10 +186,10 @@ const AdminDashboard = () => {
                         <div style={{ height: '300px' }}>
                             <ResponsiveContainer width="100%" height="100%">
                                 <LineChart data={monthlyActivity}>
-                                    <CartesianGrid strokeDasharray="3 3" stroke="#ffffff20" />
-                                    <XAxis dataKey="month" stroke="#cbd5e1" />
-                                    <YAxis stroke="#cbd5e1" />
-                                    <Tooltip contentStyle={{ backgroundColor: '#1e293b', border: 'none' }} />
+                                    <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
+                                    <XAxis dataKey="month" stroke="#64748b" />
+                                    <YAxis stroke="#64748b" />
+                                    <Tooltip contentStyle={{ backgroundColor: 'rgba(255, 255, 255, 0.9)', border: '1px solid rgba(0,0,0,0.05)', borderRadius: '1rem', color: '#1e293b' }} />
                                     <Legend />
                                     <Line type="monotone" dataKey="users" stroke="#38bdf8" activeDot={{ r: 8 }} name="New Users" />
                                     <Line type="monotone" dataKey="jobs" stroke="#818cf8" name="New Jobs" />
@@ -201,69 +201,86 @@ const AdminDashboard = () => {
             </div>
 
             <style>{`
-        .admin-dashboard { padding-top: 2rem; padding-bottom: 4rem; }
+        .admin-dashboard { padding-top: 2rem; padding-bottom: 5rem; }
         .admin-header { 
-            padding: 2rem; margin-bottom: 3rem; 
-            background: rgba(30, 41, 59, 0.7) !important; 
-            border-radius: 1.5rem; 
+            padding: 3.5rem; margin-bottom: 4rem; 
+            border-radius: 2.5rem; 
             display: flex; justify-content: space-between; align-items: center;
+            background: rgba(255, 255, 255, 0.5) !important;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            box-shadow: 0 40px 100px -20px rgba(15, 23, 42, 0.05);
         }
-        .admin-header h1 { margin: 0; font-size: 2rem; }
-        .quick-actions { display: flex; gap: 1rem; }
+        .admin-header h1 { margin: 0; font-size: 2.5rem; color: var(--slate-900); font-weight: 800; letter-spacing: -1px; }
+        .admin-header p { color: #64748b; font-size: 1.1rem; margin-top: 0.5rem; }
+        
+        .quick-actions { display: flex; gap: 1.25rem; }
         .quick-btn { 
-            padding: 0.5rem 1rem; 
-            background: rgba(255,255,255,0.1); 
-            border-radius: 0.5rem; color: #fff; text-decoration: none; transition: all 0.2s; 
+            padding: 0.8rem 1.5rem; 
+            background: rgba(16, 185, 129, 0.1); 
+            border: 1.5px solid rgba(16, 185, 129, 0.2);
+            border-radius: 99px; color: var(--emerald); text-decoration: none; font-weight: 800; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 0.5px; transition: all 0.3s; 
         }
-        .quick-btn:hover { background: var(--primary); }
+        .quick-btn:hover { background: var(--emerald); color: white; transform: translateY(-2px); box-shadow: 0 10px 20px -5px rgba(16, 185, 129, 0.4); }
 
-        .section-title { margin-bottom: 1.5rem; color: #f8fafc; font-size: 1.5rem; border-left: 5px solid var(--primary); padding-left: 1rem; }
+        .section-title { margin-bottom: 2rem; color: var(--slate-900); font-size: 1.8rem; font-weight: 800; border-left: 6px solid var(--emerald); padding-left: 1.5rem; letter-spacing: -0.5px; }
 
         .stats-grid { 
-            display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); 
-            gap: 1.5rem; margin-bottom: 3rem; 
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); 
+            gap: 2rem; margin-bottom: 4rem; 
         }
         .stat-card { 
-            padding: 1.5rem; text-align: center; 
-            background: rgba(30, 41, 59, 0.6) !important; 
-            border: 1px solid rgba(255,255,255,0.1);
+            padding: 2.5rem; text-align: center; border-radius: 2.5rem; transition: all 0.3s ease;
+            background: rgba(255, 255, 255, 0.7) !important;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            box-shadow: 0 20px 40px -10px rgba(15, 23, 42, 0.05);
         }
-        .stat-card .icon { font-size: 2rem; margin-bottom: 0.5rem; }
-        .stat-number { font-size: 2.5rem; font-weight: 800; color: #38bdf8; margin: 0.5rem 0; }
-        .stat-label { font-size: 0.8rem; color: #94a3b8; }
+        .stat-card:hover { transform: translateY(-5px); border-color: rgba(168, 85, 247, 0.3); background: white !important; box-shadow: 0 30px 60px -15px rgba(15, 23, 42, 0.1); }
+        .stat-card .icon { font-size: 2.5rem; margin-bottom: 1rem; }
+        .stat-number { font-size: 3rem; font-weight: 900; color: var(--emerald); margin: 0.5rem 0; }
+        .stat-label { font-size: 0.9rem; color: #64748b; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; }
 
         .dashboard-grid { 
-            display: grid; grid-template-columns: repeat(auto-fit, minmax(400px, 1fr)); 
-            gap: 2rem; margin-bottom: 3rem; 
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(450px, 1fr)); 
+            gap: 2.5rem; margin-bottom: 4rem; 
         }
         .dashboard-module { 
-            padding: 1.5rem; 
-            background: rgba(15, 23, 42, 0.6) !important; 
-            border: 1px solid rgba(255,255,255,0.1);
-            min-height: 300px;
+            padding: 2.5rem; border-radius: 2.5rem; min-height: 350px; transition: all 0.3s ease;
+            background: rgba(255, 255, 255, 0.7) !important;
+            border: 1px solid rgba(0,0,0,0.05);
+            box-shadow: 0 20px 40px -10px rgba(15, 23, 42, 0.05);
         }
-        .dashboard-module h3 { margin-bottom: 1.5rem; color: #f8fafc; font-size: 1.25rem; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 0.5rem; }
+        .dashboard-module h3 { margin-bottom: 2rem; color: var(--slate-900); font-size: 1.4rem; font-weight: 800; border-bottom: 2px solid rgba(0,0,0,0.05); padding-bottom: 1rem; }
         
-        .info-row { display: flex; justify-content: space-between; padding: 0.75rem 0; border-bottom: 1px solid rgba(255,255,255,0.05); color: #cbd5e1; }
-        .role-breakdown { display: flex; gap: 1rem; margin-top: 1rem; }
-        .role-item { flex: 1; background: rgba(255,255,255,0.05); padding: 1rem; border-radius: 0.5rem; text-align: center; }
-        .role-item .label { display: block; font-size: 0.9rem; color: #94a3b8; }
-        .role-item .value { font-size: 1.5rem; font-weight: bold; color: #fff; }
+        .info-row { display: flex; justify-content: space-between; padding: 1rem 0; border-bottom: 1px solid rgba(0,0,0,0.05); color: #64748b; font-weight: 500; }
+        .info-row strong { color: var(--slate-900); font-weight: 800; }
+        
+        .role-breakdown { display: flex; gap: 1.5rem; margin-top: 1.5rem; }
+        .role-item { flex: 1; background: rgba(255, 255, 255, 0.4); padding: 1.5rem; border-radius: 1.5rem; text-align: center; border: 1px solid rgba(0,0,0,0.03); }
+        .role-item .label { display: block; font-size: 0.85rem; color: #64748b; font-weight: 700; text-transform: uppercase; margin-bottom: 0.5rem; }
+        .role-item .value { font-size: 1.8rem; font-weight: 900; color: var(--amethyst); }
 
-        .text-green { color: #22c55e; }
-        .text-red { color: #ef4444; }
+        .text-green { color: var(--emerald) !important; font-weight: 800; }
+        .text-red { color: #ef4444 !important; font-weight: 800; }
 
-        .top-list { list-style: none; padding: 0; margin-top: 1rem; }
-        .top-list li { padding: 0.5rem 0; color: #cbd5e1; display: flex; justify-content: space-between; }
-        .top-list .count { color: #94a3b8; }
+        .top-list { list-style: none; padding: 0; margin-top: 1.5rem; }
+        .top-list li { padding: 0.8rem 0; color: #64748b; display: flex; justify-content: space-between; border-bottom: 1px solid rgba(0,0,0,0.03); font-weight: 500; }
+        .top-list .count { color: var(--amethyst); font-weight: 800; }
 
-        .reports-section { padding: 2rem; margin-bottom: 3rem; background: rgba(15, 23, 42, 0.8) !important; }
-        .section-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem; }
+        .reports-section { padding: 3rem; margin-bottom: 4rem; border-radius: 3rem; background: rgba(255, 255, 255, 0.6) !important; border: 1px solid rgba(0,0,0,0.05); }
+        .section-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 3rem; }
+        .section-header h3 { font-size: 1.8rem; font-weight: 800; color: var(--slate-900); }
+        
+        .btn-outline { 
+            padding: 0.8rem 1.5rem; 
+            background: rgba(0,0,0,0.02); 
+            border: 1.5px solid rgba(0, 0, 0, 0.1);
+            border-radius: 99px; color: #64748b; font-weight: 800; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 0.5px; transition: all 0.3s; 
+        }
+        .btn-outline:hover { border-color: var(--amethyst); color: var(--amethyst); background: rgba(168, 85, 247, 0.05); }
+        
+        .chart-box h4 { color: #64748b; margin-bottom: 2rem; font-weight: 800; text-transform: uppercase; letter-spacing: 1.5px; text-align: center; font-size: 0.9rem; }
       `}</style>
         </div>
     );
 };
-
 export default AdminDashboard;
-
-

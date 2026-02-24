@@ -122,20 +122,33 @@ const JobDetails = () => {
             </div>
 
             <style>{`
-        .job-details-page { padding-top: 2rem; }
-        .job-header { padding: 2.5rem; display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem; }
-        .company { font-size: 1.25rem; color: var(--primary); font-weight: 600; margin-top: 0.5rem; }
-        .tags { display: flex; gap: 0.75rem; margin-top: 1rem; }
-        .tag { background: rgba(99, 102, 241, 0.1); color: var(--primary); padding: 0.35rem 0.75rem; border-radius: 99px; font-size: 0.85rem; font-weight: 500; border: 1px solid rgba(99, 102, 241, 0.2); }
-        .salary { font-size: 1.5rem; font-weight: 800; text-align: right; margin-bottom: 1rem; }
+        .job-details-page { padding-top: 2rem; padding-bottom: 5rem; color: var(--slate-800); }
+        .job-header { 
+            padding: 3.5rem; display: flex; justify-content: space-between; align-items: center; margin-bottom: 3rem; border-radius: 2.5rem; 
+            background: rgba(255, 255, 255, 0.5) !important;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            box-shadow: 0 40px 100px -20px rgba(15, 23, 42, 0.05);
+        }
+        .job-header h1 { color: var(--slate-900); font-weight: 800; letter-spacing: -1px; margin-bottom: 0.5rem; }
+        .company { font-size: 1.4rem; color: var(--emerald); font-weight: 700; margin-top: 0.5rem; }
+        .tags { display: flex; gap: 0.75rem; margin-top: 1.5rem; flex-wrap: wrap; }
+        .tag { background: rgba(16, 185, 129, 0.08); color: var(--emerald); padding: 0.5rem 1rem; border-radius: 99px; font-size: 0.85rem; font-weight: 800; border: 1px solid rgba(16, 185, 129, 0.15); text-transform: uppercase; letter-spacing: 0.5px; }
+        .salary { font-size: 1.8rem; font-weight: 900; text-align: right; margin-bottom: 1rem; color: var(--slate-900); }
+        .btn-save { background: rgba(168, 85, 247, 0.1); border: 1.5px solid rgba(168, 85, 247, 0.2); color: var(--amethyst); padding: 0.8rem 1.8rem; border-radius: 99px; font-weight: 800; cursor: pointer; transition: all 0.3s; }
+        .btn-save:hover { background: var(--amethyst); color: white; transform: translateY(-2px); box-shadow: 0 10px 20px -5px rgba(168, 85, 247, 0.4); }
         
-        .job-content { display: grid; gap: 2rem; }
-        .content-section { padding: 2rem; }
-        .content-section h3 { margin-bottom: 1rem; color: var(--light); border-bottom: 2px solid var(--primary); display: inline-block; padding-bottom: 0.25rem; }
-        .content-section p { line-height: 1.8; color: var(--gray); white-space: pre-line; }
-        .content-section ul { padding-left: 1.25rem; color: var(--gray); line-height: 1.8; }
-        .skills-list { display: flex; flex-wrap: wrap; gap: 0.5rem; }
-        .skill-badge { background: rgba(99, 102, 241, 0.1); color: var(--primary); padding: 0.25rem 0.75rem; border-radius: 4px; font-size: 0.9rem; border: 1px solid rgba(99, 102, 241, 0.3); font-weight: 600; }
+        .job-content { display: grid; gap: 2.5rem; margin-top: 1rem; }
+        .content-section { 
+            padding: 3rem; border-radius: 2.5rem; 
+            background: rgba(255, 255, 255, 0.7) !important;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            box-shadow: 0 20px 40px -10px rgba(15, 23, 42, 0.05);
+        }
+        .content-section h3 { margin-bottom: 2rem; color: var(--slate-900); border-bottom: 3px solid var(--emerald); display: inline-block; padding-bottom: 0.5rem; font-weight: 800; font-size: 1.6rem; letter-spacing: -0.5px; }
+        .content-section p { line-height: 1.8; color: var(--slate-800); white-space: pre-line; font-size: 1.1rem; }
+        .content-section ul { padding-left: 1.5rem; color: var(--slate-800); line-height: 2; font-size: 1.1rem; }
+        .skills-list { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+        .skill-badge { background: rgba(168, 85, 247, 0.1); color: var(--amethyst); padding: 0.6rem 1.25rem; border-radius: 1rem; font-size: 1rem; border: 1px solid rgba(168, 85, 247, 0.15); font-weight: 800; }
       `}</style>
         </div>
     );

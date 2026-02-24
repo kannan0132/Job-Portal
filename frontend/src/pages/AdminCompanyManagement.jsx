@@ -98,22 +98,39 @@ const AdminCompanyManagement = () => {
             </div>
 
             <style>{`
-        .admin-companies-page { padding-top: 2rem; }
-        .page-header { padding: 2rem; margin-bottom: 2rem; }
-        .companies-table-container { padding: 1rem; overflow-x: auto; }
+        .admin-companies-page { padding-top: 2rem; padding-bottom: 4rem; }
+        .page-header { 
+            padding: 3.5rem; margin-bottom: 4rem; border-radius: 2.5rem; 
+            background: rgba(255, 255, 255, 0.5) !important;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            box-shadow: 0 40px 100px -20px rgba(15, 23, 42, 0.05);
+        }
+        .page-header h1 { color: var(--slate-900); font-weight: 800; letter-spacing: -1px; }
+        .page-header p { color: #64748b; font-size: 1.1rem; }
+
+        .companies-table-container { 
+            padding: 2rem; border-radius: 2.5rem; overflow: hidden; 
+            background: rgba(255, 255, 255, 0.7) !important;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            box-shadow: 0 20px 40px -10px rgba(15, 23, 42, 0.05);
+        }
         .companies-table { width: 100%; border-collapse: collapse; }
-        .companies-table th, .companies-table td { padding: 1.25rem 1rem; text-align: left; border-bottom: 1px solid #f1f5f9; }
+        .companies-table th, .companies-table td { padding: 1.5rem 1rem; text-align: left; border-bottom: 1px solid rgba(0, 0, 0, 0.05); }
+        .companies-table th { color: #64748b; font-weight: 700; text-transform: uppercase; font-size: 0.85rem; letter-spacing: 1px; }
+        .companies-table td { color: var(--slate-800); font-size: 1rem; }
+        .companies-table td strong { color: var(--slate-900); font-weight: 700; font-size: 1.1rem; }
         
-        .verify-badge { padding: 0.25rem 0.6rem; border-radius: 4px; font-size: 0.75rem; font-weight: 700; }
-        .verify-badge.verified { background: #d1fae5; color: #065f46; }
-        .verify-badge.unverified { background: #fee2e2; color: #991b1b; }
+        .verify-badge { padding: 0.4rem 1rem; border-radius: 99px; font-size: 0.75rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px; }
+        .verify-badge.verified { background: rgba(16, 185, 129, 0.1); color: var(--emerald); border: 1px solid rgba(16, 185, 129, 0.1); }
+        .verify-badge.unverified { background: rgba(0, 0, 0, 0.02); color: #64748b; border: 1px solid rgba(0, 0, 0, 0.1); }
         
-        .btn-verify, .btn-block { padding: 0.4rem 0.8rem; border: none; border-radius: 4px; font-weight: 600; cursor: pointer; margin-right: 0.5rem; font-size: 0.85rem; }
-        .btn-verify { background: #dbeafe; color: #1e40af; }
-        .btn-verify:hover { background: #bfdbfe; }
-        .btn-block { background: #fef3c7; color: #92400e; }
-        .btn-block:hover { background: #fde68a; }
-        .btn-block.blocked { background: #fee2e2; color: #991b1b; }
+        .btn-verify, .btn-block { padding: 0.6rem 1.2rem; border-radius: 99px; font-weight: 800; cursor: pointer; margin-right: 1rem; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.5px; transition: all 0.3s; border: 1.5px solid transparent; }
+        .btn-verify { background: rgba(168, 85, 247, 0.1); color: var(--amethyst); border-color: rgba(168, 85, 247, 0.2); }
+        .btn-verify:hover { background: var(--amethyst); color: white; }
+        .btn-block { background: rgba(0, 0, 0, 0.02); color: #64748b; border-color: rgba(0, 0, 0, 0.1); }
+        .btn-block:hover { background: #64748b; color: white; }
+        .btn-block.blocked { background: rgba(239, 68, 68, 0.1); color: #ef4444; border-color: rgba(239, 68, 68, 0.2); }
+        .btn-block.blocked:hover { background: #ef4444; color: white; }
       `}</style>
         </div>
     );

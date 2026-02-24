@@ -148,20 +148,60 @@ const AdminContentManagement = () => {
             )}
 
             <style>{`
-        .admin-content-page { padding-top: 2rem; }
-        .page-header { padding: 2rem; margin-bottom: 2rem; }
-        .tabs { display: flex; gap: 1rem; padding: 1rem; margin-bottom: 2rem; }
-        .tabs button { padding: 0.75rem 1.5rem; border: none; background: rgba(255,255,255,0.1); color: white; border-radius: 0.5rem; cursor: pointer; font-weight: 600; }
-        .tabs button.active { background: var(--primary); }
-        .content-section { padding: 2rem; margin-bottom: 2rem; }
-        .add-form { display: flex; gap: 1rem; margin-bottom: 2rem; }
-        .add-form input { flex: 1; padding: 0.75rem; border: 1px solid rgba(255,255,255,0.2); border-radius: 0.5rem; background: rgba(30,41,59,0.6); color: white; }
-        .items-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 1rem; }
-        .item-card { padding: 1rem; display: flex; align-items: center; gap: 0.5rem; position: relative; }
-        .item-icon { font-size: 1.5rem; }
-        .item-name { flex: 1; font-weight: 600; }
-        .item-card small { color: var(--gray); font-size: 0.85rem; }
-        .btn-delete-small { position: absolute; top: 0.5rem; right: 0.5rem; background: #fee2e2; color: #991b1b; border: none; border-radius: 50%; width: 24px; height: 24px; cursor: pointer; font-size: 1.2rem; line-height: 1; }
+        .admin-content-page { padding-top: 2rem; padding-bottom: 4rem; }
+        .page-header { 
+            padding: 3.5rem; margin-bottom: 4rem; border-radius: 2.5rem; 
+            background: rgba(255, 255, 255, 0.5) !important;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            box-shadow: 0 40px 100px -20px rgba(15, 23, 42, 0.05);
+        }
+        .page-header h1 { color: var(--slate-900); font-weight: 800; letter-spacing: -1px; }
+        .page-header p { color: #64748b; font-size: 1.1rem; }
+
+        .tabs { display: flex; gap: 1.5rem; padding: 1rem; margin-bottom: 3rem; background: rgba(255, 255, 255, 0.7) !important; border-radius: 99px; max-width: fit-content; border: 1px solid rgba(0, 0, 0, 0.05); box-shadow: 0 10px 20px -5px rgba(15, 23, 42, 0.05); }
+        .tabs button { padding: 1rem 2.5rem; border: none; background: transparent; color: #64748b; border-radius: 99px; cursor: pointer; font-weight: 800; font-size: 0.95rem; text-transform: uppercase; letter-spacing: 1px; transition: all 0.3s; }
+        .tabs button.active { background: var(--emerald); color: white; box-shadow: 0 10px 20px -10px rgba(16, 185, 129, 0.5); }
+        .tabs button:not(.active):hover { color: var(--emerald); background: rgba(16, 185, 129, 0.05); }
+
+        .content-section { 
+            padding: 3rem; margin-bottom: 3rem; border-radius: 3rem; 
+            background: rgba(255, 255, 255, 0.7) !important;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            box-shadow: 0 20px 40px -10px rgba(15, 23, 42, 0.05);
+        }
+        .content-section h3 { margin-bottom: 2rem; color: var(--slate-900); font-weight: 800; font-size: 1.6rem; letter-spacing: -0.5px; }
+
+        .add-form { display: flex; gap: 1.5rem; margin-bottom: 4rem; align-items: flex-end; }
+        .add-form input { flex: 1; padding: 1.2rem; border: 1px solid rgba(0, 0, 0, 0.05); border-radius: 1.2rem; background: rgba(255, 255, 255, 0.8); color: var(--slate-800); transition: all 0.3s; font-size: 1rem; }
+        .add-form input:focus { outline: none; border-color: var(--emerald); background: white; box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.08); }
+        .add-form .btn { padding: 1.2rem 2.5rem; border-radius: 1.2rem; }
+
+        .items-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 1.5rem; }
+        .item-card { 
+            padding: 1.75rem; display: flex; align-items: center; gap: 1rem; position: relative; border-radius: 1.5rem; transition: all 0.3s ease; 
+            background: rgba(255, 255, 255, 0.8) !important;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            box-shadow: 0 10px 20px -5px rgba(15, 23, 42, 0.05);
+        }
+        .item-card:hover { transform: translateY(-5px); border-color: var(--emerald); background: white !important; box-shadow: 0 20px 40px -10px rgba(15, 23, 42, 0.1); }
+        
+        .item-icon { font-size: 1.8rem; }
+        .item-name { flex: 1; font-weight: 700; color: var(--slate-900); font-size: 1.1rem; }
+        .item-card small { color: #64748b; font-size: 0.9rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; }
+        
+        .btn-delete-small { 
+            position: absolute; top: -10px; right: -10px; 
+            background: #ef4444; color: white; 
+            border: 3px solid white; border-radius: 50%; 
+            width: 32px; height: 32px; 
+            cursor: pointer; font-size: 1.2rem; 
+            line-height: 1; opacity: 0; 
+            transition: all 0.3s; font-weight: 900;
+            display: flex; align-items: center; justify-content: center;
+            box-shadow: 0 5px 10px rgba(239, 68, 68, 0.2);
+        }
+        .item-card:hover .btn-delete-small { opacity: 1; transform: scale(1); }
+        .btn-delete-small:hover { background: #dc2626; transform: scale(1.1) !important; }
       `}</style>
         </div>
     );

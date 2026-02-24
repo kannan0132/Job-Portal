@@ -100,30 +100,47 @@ const AdminUserManagement = () => {
             </div>
 
             <style>{`
-        .admin-users-page { padding-top: 2rem; }
-        .page-header { padding: 2rem; margin-bottom: 2rem; }
-        .users-table-container { padding: 1rem; overflow-x: auto; }
+        .admin-users-page { padding-top: 2rem; padding-bottom: 4rem; }
+        .page-header { 
+            padding: 3.5rem; margin-bottom: 4rem; border-radius: 2.5rem; 
+            background: rgba(255, 255, 255, 0.5) !important;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            box-shadow: 0 40px 100px -20px rgba(15, 23, 42, 0.05);
+        }
+        .page-header h1 { color: var(--slate-900); font-weight: 800; letter-spacing: -1px; }
+        .page-header p { color: #64748b; font-size: 1.1rem; }
+
+        .users-table-container { 
+            padding: 2rem; border-radius: 2.5rem; overflow: hidden; 
+            background: rgba(255, 255, 255, 0.7) !important;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            box-shadow: 0 20px 40px -10px rgba(15, 23, 42, 0.05);
+        }
         .users-table { width: 100%; border-collapse: collapse; }
-        .users-table th, .users-table td { padding: 1.25rem 1rem; text-align: left; border-bottom: 1px solid #f1f5f9; }
+        .users-table th, .users-table td { padding: 1.5rem 1rem; text-align: left; border-bottom: 1px solid rgba(0, 0, 0, 0.05); }
+        .users-table th { color: #64748b; font-weight: 700; text-transform: uppercase; font-size: 0.85rem; letter-spacing: 1px; }
+        .users-table td { color: var(--slate-800); font-size: 1rem; }
+        .users-table td strong { color: var(--slate-900); font-weight: 700; font-size: 1.1rem; }
         
-        .role-badge { padding: 0.25rem 0.6rem; border-radius: 4px; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; }
-        .role-badge.jobseeker { background: #e0f2fe; color: #0369a1; }
-        .role-badge.recruiter { background: #fef3c7; color: #92400e; }
-        .role-badge.admin { background: #fee2e2; color: #b91c1c; }
+        .role-badge { padding: 0.4rem 1rem; border-radius: 99px; font-size: 0.75rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px; }
+        .role-badge.jobseeker { background: rgba(16, 185, 129, 0.1); color: var(--emerald); border: 1px solid rgba(16, 185, 129, 0.2); }
+        .role-badge.recruiter { background: rgba(168, 85, 247, 0.1); color: var(--amethyst); border: 1px solid rgba(168, 85, 247, 0.2); }
+        .role-badge.admin { background: rgba(15, 23, 42, 0.05); color: var(--slate-900); border: 1px solid rgba(15, 23, 42, 0.1); }
         
-        .status-badge { padding: 0.25rem 0.6rem; border-radius: 4px; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; }
-        .status-badge.active { background: #d1fae5; color: #065f46; }
-        .status-badge.inactive { background: #fee2e2; color: #991b1b; }
+        .status-badge { padding: 0.4rem 1rem; border-radius: 99px; font-size: 0.75rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px; }
+        .status-badge.active { background: rgba(16, 185, 129, 0.1); color: var(--emerald); border: 1px solid rgba(16, 185, 129, 0.1); }
+        .status-badge.inactive { background: rgba(239, 68, 68, 0.1); color: #ef4444; border: 1px solid rgba(239, 68, 68, 0.1); }
         
-        .inactive-row { opacity: 0.6; background: rgba(239, 68, 68, 0.05); }
+        .inactive-row { opacity: 0.6; filter: grayscale(0.5); }
         
-        .btn-toggle { padding: 0.4rem 0.8rem; border: none; border-radius: 4px; font-weight: 600; cursor: pointer; margin-right: 0.5rem; font-size: 0.85rem; }
-        .btn-deactivate { background: #fef3c7; color: #92400e; }
-        .btn-deactivate:hover { background: #fde68a; }
-        .btn-activate { background: #d1fae5; color: #065f46; }
-        .btn-activate:hover { background: #a7f3d0; }
+        .btn-toggle { padding: 0.6rem 1.2rem; border-radius: 99px; font-weight: 800; cursor: pointer; margin-right: 1rem; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.5px; transition: all 0.3s; border: 1.5px solid transparent; }
+        .btn-deactivate { background: rgba(0, 0, 0, 0.02); color: #64748b; border-color: rgba(0, 0, 0, 0.1); }
+        .btn-deactivate:hover { background: #64748b; color: white; }
+        .btn-activate { background: rgba(16, 185, 129, 0.1); color: var(--emerald); border-color: rgba(16, 185, 129, 0.2); }
+        .btn-activate:hover { background: var(--emerald); color: white; }
         
-        .btn-delete { color: var(--error); background: none; border: none; font-weight: 600; cursor: pointer; }
+        .btn-delete { color: #ef4444; background: none; border: none; font-weight: 800; cursor: pointer; transition: all 0.3s; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.5px; }
+        .btn-delete:hover { transform: scale(1.05); color: #dc2626; }
       `}</style>
         </div>
     );

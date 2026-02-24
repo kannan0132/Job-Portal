@@ -77,28 +77,43 @@ const Register = () => {
           display: flex;
           justify-content: center;
           align-items: center;
-          min-height: 80vh;
+          min-height: 85vh;
+          padding: 2rem;
         }
         .auth-card {
-          padding: 2.5rem;
+          padding: 3.5rem;
           width: 100%;
-          max-width: 450px;
-          box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+          max-width: 480px;
+          border-radius: 2.5rem;
+          text-align: center;
+          background: rgba(255, 255, 255, 0.7) !important;
+          border: 1px solid rgba(0, 0, 0, 0.05);
+          box-shadow: 0 40px 100px -20px rgba(15, 23, 42, 0.1);
         }
-        h2 { margin-bottom: 0.5rem; color: var(--primary); }
-        p { color: var(--gray); margin-bottom: 1.5rem; }
-        .form-group { margin-bottom: 1.25rem; }
-        label { display: block; margin-bottom: 0.5rem; font-weight: 500; }
+        h2 { margin-bottom: 0.5rem; color: var(--slate-900); font-weight: 800; font-size: 2rem; letter-spacing: -1px; }
+        p { color: #64748b; margin-bottom: 2.5rem; font-size: 1rem; }
+        .form-group { margin-bottom: 1.5rem; text-align: left; }
+        label { display: block; margin-bottom: 0.6rem; font-weight: 600; color: #64748b; font-size: 0.9rem; }
         input, select {
           width: 100%;
-          padding: 0.75rem;
-          border-radius: 0.5rem;
-          border: 1px solid #e2e8f0;
+          padding: 1rem;
+          border-radius: 1rem;
+          background: rgba(255, 255, 255, 0.8);
+          border: 1px solid rgba(0, 0, 0, 0.05);
+          color: var(--slate-900);
           font-size: 1rem;
+          transition: all 0.3s;
         }
-        .w-full { width: 100%; margin-top: 1rem; }
-        .auth-footer { margin-top: 1.5rem; text-align: center; font-size: 0.9rem; }
-        .auth-footer a { color: var(--primary); font-weight: 600; }
+        input:focus, select:focus {
+          border-color: var(--emerald);
+          background: white;
+          box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.08);
+          outline: none;
+        }
+        .w-full { width: 100%; margin-top: 1.5rem; padding: 1rem; font-size: 1.1rem; }
+        .auth-footer { margin-top: 2rem; text-align: center; font-size: 0.95rem; color: #64748b; }
+        .auth-footer a { color: var(--emerald); font-weight: 700; text-decoration: none; transition: all 0.3s; }
+        .auth-footer a:hover { color: var(--amethyst); }
       `}</style>
         </div>
     );

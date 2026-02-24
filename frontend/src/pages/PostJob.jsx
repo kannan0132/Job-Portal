@@ -114,14 +114,53 @@ const PostJob = () => {
             </form>
 
             <style>{`
-        .post-job-page { padding-top: 2rem; }
-        .page-header { padding: 2rem; margin-bottom: 2rem; }
-        .post-job-form { padding: 2.5rem; }
-        .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-bottom: 1.5rem; }
-        .form-group { margin-bottom: 1.25rem; }
+        .post-job-page { padding-top: 2rem; padding-bottom: 4rem; color: var(--slate-800); }
+        .page-header { 
+            padding: 3rem; margin-bottom: 3rem; border-radius: 2rem; 
+            background: rgba(255, 255, 255, 0.5) !important;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            box-shadow: 0 40px 100px -20px rgba(15, 23, 42, 0.05);
+        }
+        .page-header h1 { color: var(--slate-900); font-weight: 800; letter-spacing: -1px; }
+        .page-header p { color: #64748b; font-size: 1.1rem; }
+        
+        .post-job-form { 
+            padding: 3.5rem; border-radius: 2.5rem; 
+            background: rgba(255, 255, 255, 0.7) !important;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            box-shadow: 0 20px 40px -10px rgba(15, 23, 42, 0.05);
+        }
+        .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem; margin-bottom: 2rem; }
+        .form-group { margin-bottom: 1.5rem; }
         .full-width { grid-column: span 2; }
-        label { display: block; margin-bottom: 0.5rem; font-weight: 600; color: var(--dark); }
-        input, select, textarea { width: 100%; padding: 0.85rem; border: 1px solid #e2e8f0; border-radius: 0.5rem; font-size: 1rem; }
+        label { display: block; margin-bottom: 0.8rem; font-weight: 700; color: #64748b; font-size: 0.95rem; text-transform: uppercase; letter-spacing: 0.5px; }
+        input, select, textarea { 
+          width: 100%; 
+          padding: 1.1rem; 
+          border: 1px solid rgba(0, 0, 0, 0.05); 
+          border-radius: 1.2rem; 
+          background: rgba(255, 255, 255, 0.8); 
+          color: var(--slate-900); 
+          font-size: 1rem;
+          font-weight: 600;
+          transition: all 0.3s ease;
+        }
+        input:focus, select:focus, textarea:focus {
+          outline: none;
+          border-color: var(--emerald);
+          background: white;
+          box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.08);
+        }
+        input::placeholder, textarea::placeholder { color: #94a3b8; }
+        
+        .btn-primary { 
+          padding: 1.25rem 3rem; 
+          font-size: 1.1rem; 
+          font-weight: 800; 
+          border-radius: 99px; 
+          margin-top: 2rem;
+          width: 100%;
+        }
       `}</style>
         </div>
     );

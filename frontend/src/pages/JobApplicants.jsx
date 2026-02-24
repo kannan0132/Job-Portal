@@ -53,11 +53,11 @@ const JobApplicants = () => {
                     applicants.map((app) => (
                         <div key={app._id} className="applicant-card glass">
                             <div className="applicant-info">
-                                <h3>{app.applicant.name}</h3>
-                                <p className="email">{app.applicant.email}</p>
-                                <div className="bio">{app.applicant.profile?.bio || 'No bio provided'}</div>
+                                <h3>{app.applicant?.name || 'Unknown Applicant'}</h3>
+                                <p className="email">{app.applicant?.email || 'No email provided'}</p>
+                                <div className="bio">{app.applicant?.profile?.bio || 'No bio provided'}</div>
                                 <div className="skills">
-                                    {app.applicant.profile?.skills?.map((skill, i) => (
+                                    {app.applicant?.profile?.skills?.map((skill, i) => (
                                         <span key={i} className="skill-tag">{skill}</span>
                                     ))}
                                 </div>
@@ -79,20 +79,39 @@ const JobApplicants = () => {
             </div>
 
             <style>{`
-        .applicants-page { padding-top: 2rem; }
-        .page-header { padding: 2rem; margin-bottom: 2rem; }
-        .applicants-grid { display: grid; gap: 1.5rem; }
-        .applicant-card { padding: 2rem; display: flex; justify-content: space-between; align-items: flex-start; }
-        .email { color: var(--primary); font-weight: 500; margin-bottom: 0.5rem; }
-        .bio { color: var(--gray); margin-bottom: 1rem; font-size: 0.95rem; }
-        .skill-tag { display: inline-block; background: #f1f5f9; padding: 0.2rem 0.6rem; border-radius: 4px; font-size: 0.8rem; margin: 0 0.4rem 0.4rem 0; }
+        .applicants-page { padding-top: 2rem; padding-bottom: 4rem; color: var(--slate-800); }
+        .page-header { 
+            padding: 3rem; margin-bottom: 3rem; border-radius: 2rem; 
+            background: rgba(255, 255, 255, 0.5) !important;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            box-shadow: 0 40px 100px -20px rgba(15, 23, 42, 0.05);
+        }
+        .page-header h1 { color: var(--slate-900); font-weight: 800; letter-spacing: -1px; }
+        .page-header p { color: #64748b; font-size: 1.1rem; }
+
+        .applicants-grid { display: grid; gap: 2rem; }
+        .applicant-card { 
+            padding: 2.5rem; display: flex; justify-content: space-between; align-items: flex-start; border-radius: 2.5rem; transition: all 0.3s ease; 
+            background: rgba(255, 255, 255, 0.7) !important;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            box-shadow: 0 20px 40px -10px rgba(15, 23, 42, 0.05);
+        }
+        .applicant-card:hover { transform: translateY(-5px); border-color: var(--emerald); background: white !important; box-shadow: 0 40px 100px -20px rgba(15, 23, 42, 0.1); }
+        .applicant-info h3 { color: var(--slate-900); font-size: 1.5rem; font-weight: 800; margin-bottom: 0.5rem; }
+        .email { color: var(--emerald); font-weight: 700; margin-bottom: 1rem; font-size: 1rem; }
+        .bio { color: var(--slate-800); margin-bottom: 1.5rem; font-size: 1.05rem; line-height: 1.6; max-width: 600px; }
+        .skill-tag { display: inline-block; background: rgba(168, 85, 247, 0.08); color: var(--amethyst); padding: 0.4rem 0.8rem; border-radius: 99px; font-size: 0.85rem; margin: 0 0.6rem 0.6rem 0; font-weight: 800; border: 1px solid rgba(168, 85, 247, 0.1); text-transform: uppercase; letter-spacing: 0.5px; }
         
-        .applicant-actions { display: flex; flex-direction: column; align-items: flex-end; gap: 1rem; }
-        .status-controls { display: flex; gap: 0.5rem; }
-        .btn-small { padding: 0.4rem 0.8rem; font-size: 0.8rem; border-radius: 4px; font-weight: 600; cursor: pointer; border: 1px solid #e2e8f0; background: white; }
-        .btn-success { color: white; background: var(--success); border: none; }
-        .btn-error { color: white; background: var(--error); border: none; }
-        .current-status { margin-top: 0.5rem; font-size: 0.9rem; }
+        .applicant-actions { display: flex; flex-direction: column; align-items: flex-end; gap: 1.5rem; }
+        .status-controls { display: flex; gap: 0.75rem; }
+        .btn-small { padding: 0.6rem 1.2rem; font-size: 0.85rem; border-radius: 99px; font-weight: 800; cursor: pointer; border: 1.5px solid rgba(0, 0, 0, 0.05); background: rgba(255, 255, 255, 0.8); color: #64748b; transition: all 0.3s; text-transform: uppercase; letter-spacing: 0.5px; }
+        .btn-small:hover { border-color: var(--emerald); color: var(--emerald); background: white; }
+        .btn-success:hover { background: var(--emerald); color: white; border-color: var(--emerald); box-shadow: 0 0 15px rgba(16, 185, 129, 0.3); }
+        .btn-error:hover { background: #ef4444; color: white; border-color: #ef4444; box-shadow: 0 0 15px rgba(239, 68, 68, 0.3); }
+        .current-status { margin-top: 0.5rem; font-size: 1rem; color: #64748b; }
+        .current-status strong { color: var(--slate-900); font-weight: 800; }
+        .btn-secondary { background: linear-gradient(135deg, var(--emerald), var(--amethyst)); color: white; border: none; padding: 0.75rem 1.5rem; border-radius: 99px; font-weight: 800; text-decoration: none; transition: all 0.3s; text-transform: uppercase; letter-spacing: 1px; font-size: 0.9rem; }
+        .btn-secondary:hover { transform: translateY(-2px); box-shadow: 0 10px 20px -5px rgba(16, 185, 129, 0.3); }
       `}</style>
         </div>
     );

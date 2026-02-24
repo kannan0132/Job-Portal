@@ -105,23 +105,92 @@ const JobList = () => {
             </div>
 
             <style>{`
-        .job-list-page { padding-top: 2rem; }
-        .search-bar { padding: 1.5rem; margin-bottom: 2rem; }
-        .search-form { display: grid; grid-template-columns: 1.5fr 1fr 1fr 150px auto; gap: 1rem; }
-        .search-form input, .search-form select { padding: 0.75rem; border: 1px solid rgba(255, 255, 255, 0.3); border-radius: 0.5rem; background: rgba(30, 41, 59, 0.6); color: white; font-weight: 500; }
-        .search-form input::placeholder { color: var(--gray); opacity: 0.8; }
+        .job-list-page { padding-top: 2rem; padding-bottom: 4rem; color: var(--slate-800); }
+        .search-bar { 
+            padding: 2.5rem; margin-bottom: 4rem; border-radius: 2.5rem; 
+            background: rgba(255, 255, 255, 0.5) !important;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            box-shadow: 0 40px 100px -20px rgba(15, 23, 42, 0.05);
+        }
+        .search-form { display: grid; grid-template-columns: 1.5fr 1fr 1fr 150px auto; gap: 1.5rem; }
+        .search-form input, .search-form select { 
+          padding: 1.1rem; 
+          border: 1px solid rgba(0, 0, 0, 0.05); 
+          border-radius: 1.2rem; 
+          background: rgba(255, 255, 255, 0.8); 
+          color: var(--slate-900); 
+          font-weight: 600; 
+          font-size: 0.95rem;
+          transition: all 0.3s;
+        }
+        .search-form input:focus, .search-form select:focus {
+          border-color: var(--emerald);
+          background: white;
+          box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.08);
+          outline: none;
+        }
+        .search-form input::placeholder { color: #94a3b8; }
         
-        .jobs-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.5rem; }
-        .job-card { padding: 1.5rem; display: flex; flex-direction: column; transition: transform 0.2s; }
-        .job-card:hover { transform: translateY(-5px); }
-        .job-card-header { display: flex; justify-content: space-between; align-items: start; margin-bottom: 0.5rem; }
-        .job-type { font-size: 0.75rem; background: rgba(0, 121, 107, 0.1); color: #2dd4bf; padding: 0.25rem 0.5rem; border-radius: 4px; font-weight: 600; border: 1px solid rgba(0, 121, 107, 0.2); }
-        .company-name { font-weight: 600; color: var(--primary); margin-bottom: 0.25rem; }
-        .location { color: var(--gray); font-size: 0.9rem; margin-bottom: 0.5rem; }
-        .job-desc-preview { font-size: 0.9rem; color: #94a3b8; margin-bottom: 1.5rem; line-height: 1.5; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; opacity: 0.8; }
+        .jobs-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 2rem; }
+        .job-card { 
+          padding: 2.5rem; 
+          display: flex; 
+          flex-direction: column; 
+          transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1); 
+          border-radius: 2.5rem;
+          background: rgba(255, 255, 255, 0.7) !important;
+          border: 1px solid rgba(0, 0, 0, 0.05);
+          box-shadow: 0 20px 40px -10px rgba(15, 23, 42, 0.05);
+        }
+        .job-card:hover { 
+          transform: translateY(-8px); 
+          background: white !important;
+          border-color: var(--emerald);
+          box-shadow: 0 40px 100px -20px rgba(15, 23, 42, 0.1);
+        }
+        .job-card-header { display: flex; justify-content: space-between; align-items: start; margin-bottom: 1rem; }
+        .job-card-header h3 { font-size: 1.4rem; color: var(--slate-900); font-weight: 800; letter-spacing: -0.5px; }
+        .job-type { 
+          font-size: 0.75rem; 
+          background: rgba(16, 185, 129, 0.1); 
+          color: var(--emerald); 
+          padding: 0.4rem 0.8rem; 
+          border-radius: 99px; 
+          font-weight: 800; 
+          border: 1px solid rgba(16, 185, 129, 0.15); 
+          text-transform: uppercase;
+          letter-spacing: 0.5px;
+        }
+        .company-name { font-weight: 700; color: var(--emerald); margin-bottom: 0.5rem; font-size: 1.1rem; }
+        .location { color: #64748b; font-size: 0.95rem; margin-bottom: 1.25rem; display: flex; align-items: center; gap: 0.5rem; font-weight: 500; }
+        .job-desc-preview { 
+          font-size: 1rem; 
+          color: #64748b; 
+          margin-bottom: 2rem; 
+          line-height: 1.6; 
+          display: -webkit-box; 
+          -webkit-line-clamp: 3; 
+          -webkit-box-orient: vertical; 
+          overflow: hidden; 
+        }
         .job-footer { margin-top: auto; display: flex; justify-content: space-between; align-items: center; }
-        .salary { font-weight: 700; color: #f8fafc; }
-        .btn-secondary { background: none; border: 1px solid var(--primary); color: var(--primary); font-size: 0.9rem; padding: 0.5rem 1rem; }
+        .salary { font-weight: 800; color: var(--slate-900); font-size: 1.2rem; }
+        .btn-secondary { 
+          background: rgba(168, 85, 247, 0.1); 
+          border: 1.5px solid rgba(168, 85, 247, 0.2); 
+          color: var(--amethyst); 
+          font-size: 0.9rem; 
+          padding: 0.6rem 1.2rem; 
+          border-radius: 99px;
+          font-weight: 800;
+          transition: all 0.3s;
+        }
+        .btn-secondary:hover {
+          background: var(--amethyst);
+          color: white;
+          transform: translateY(-2px);
+          box-shadow: 0 10px 20px -5px rgba(168, 85, 247, 0.4);
+        }
       `}</style>
         </div>
     );

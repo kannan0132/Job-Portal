@@ -63,8 +63,10 @@ const AppliedJobs = () => {
                         <div key={app._id} className="application-card glass">
                             <div className="app-main-info">
                                 <div>
-                                    <h3 className="job-title">{app.job.title}</h3>
-                                    <p className="company-info">{app.job.company} • {app.job.location}</p>
+                                    <h3 className="job-title">{app.job?.title || 'Job no longer available'}</h3>
+                                    {app.job && (
+                                        <p className="company-info">{app.job.company} • {app.job.location}</p>
+                                    )}
                                     <p className="applied-date">Applied on {new Date(app.appliedAt).toLocaleDateString()}</p>
                                 </div>
                                 <div className="app-actions">
@@ -104,40 +106,55 @@ const AppliedJobs = () => {
             </div>
 
             <style>{`
-        .applied-jobs-page { padding-top: 2rem; padding-bottom: 4rem; }
-        .page-header { padding: 2.5rem; margin-bottom: 3rem; text-align: center; border-radius: 2rem; }
-        .page-header h1 { font-size: 2.5rem; color: var(--light); margin-bottom: 0.5rem; }
-        .page-header p { color: var(--gray); font-size: 1.1rem; }
+        .applied-jobs-page { padding-top: 2rem; padding-bottom: 4rem; color: var(--slate-800); }
+        .page-header { 
+            padding: 3rem; margin-bottom: 3rem; text-align: center; border-radius: 2.5rem; 
+            background: rgba(255, 255, 255, 0.5) !important;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            box-shadow: 0 40px 100px -20px rgba(15, 23, 42, 0.05);
+        }
+        .page-header h1 { font-size: 2.8rem; color: var(--slate-900); margin-bottom: 0.5rem; font-weight: 800; letter-spacing: -1px; }
+        .page-header p { color: #64748b; font-size: 1.1rem; }
 
-        .applications-list { display: grid; gap: 2rem; max-width: 900px; margin: 0 auto; }
-        .application-card { padding: 2rem; border-radius: 2rem; display: flex; flex-direction: column; gap: 2rem; transition: transform 0.3s; }
-        .application-card:hover { transform: scale(1.02); }
+        .applications-list { display: grid; gap: 2.5rem; max-width: 1000px; margin: 0 auto; }
+        .application-card { 
+            padding: 2.5rem; border-radius: 2.5rem; display: flex; flex-direction: column; gap: 2.5rem; transition: all 0.3s ease; 
+            background: rgba(255, 255, 255, 0.7) !important;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            box-shadow: 0 20px 40px -10px rgba(15, 23, 42, 0.05);
+        }
+        .application-card:hover { transform: translateY(-5px); border-color: var(--emerald); background: white !important; box-shadow: 0 40px 100px -20px rgba(15, 23, 42, 0.1); }
 
         .app-main-info { display: flex; justify-content: space-between; align-items: flex-start; }
-        .job-title { font-size: 1.5rem; color: var(--light); margin-bottom: 0.5rem; }
-        .company-info { font-weight: 600; color: var(--primary); font-size: 1rem; }
-        .applied-date { color: var(--gray); font-size: 0.85rem; margin-top: 0.5rem; }
+        .job-title { font-size: 1.6rem; color: var(--slate-900); margin-bottom: 0.5rem; font-weight: 800; }
+        .company-info { font-weight: 700; color: var(--emerald); font-size: 1.1rem; }
+        .applied-date { color: #64748b; font-size: 0.9rem; margin-top: 0.5rem; font-weight: 500; }
 
-        .btn-withdraw { background: #fee2e2; color: #991b1b; border: none; padding: 0.5rem 1rem; border-radius: 8px; font-weight: 600; cursor: pointer; font-size: 0.85rem; }
-        .btn-withdraw:hover { background: #fecaca; }
+        .btn-withdraw { background: rgba(239, 64, 64, 0.1); color: #ef4444; border: 1.5px solid rgba(239, 64, 64, 0.2); padding: 0.6rem 1.2rem; border-radius: 99px; font-weight: 700; cursor: pointer; font-size: 0.85rem; transition: all 0.3s; }
+        .btn-withdraw:hover { background: #ef4444; color: white; border-color: #ef4444; }
 
         .tracking-viz { position: relative; padding: 1rem 0; }
-        .progress-line { height: 6px; background: #e2e8f0; border-radius: 99px; display: flex; margin-bottom: 1.5rem; position: relative; overflow: hidden; }
-        .progress-segment { height: 100%; flex: 1; transition: all 0.5s ease; }
-        .progress-segment.active { background: var(--primary); }
+        .progress-line { height: 10px; background: rgba(0, 0, 0, 0.05); border-radius: 99px; display: flex; margin-bottom: 2rem; position: relative; overflow: hidden; border: 1px solid rgba(0, 0, 0, 0.05); }
+        .progress-segment { height: 100%; flex: 1; transition: all 0.6s cubic-bezier(0.34, 1.56, 0.64, 1); }
+        .progress-segment.active { background: linear-gradient(90deg, var(--emerald), var(--amethyst)); }
         .progress-segment.rejected.active { background: #ef4444; }
 
         .progress-labels { display: flex; justify-content: space-between; }
-        .label { display: flex; flex-direction: column; align-items: center; gap: 0.75rem; color: #94a3b8; font-weight: 600; font-size: 0.85rem; flex: 1; text-align: center; }
-        .label.active { color: var(--primary); }
+        .label { display: flex; flex-direction: column; align-items: center; gap: 1rem; color: #64748b; font-weight: 700; font-size: 0.9rem; flex: 1; text-align: center; text-transform: uppercase; letter-spacing: 1px; }
+        .label.active { color: var(--emerald); }
         .label.rejected.active { color: #ef4444; }
 
-        .dot { width: 12px; height: 12px; background: #cbd5e1; border-radius: 50%; transition: all 0.5s; }
-        .label.active .dot { background: var(--primary); box-shadow: 0 0 10px var(--primary); transform: scale(1.2); }
-        .label.rejected.active .dot { background: #ef4444; box-shadow: 0 0 10px #ef4444; }
+        .dot { width: 14px; height: 14px; background: rgba(0, 0, 0, 0.1); border-radius: 50%; border: 2px solid rgba(0, 0, 0, 0.1); transition: all 0.5s; }
+        .label.active .dot { background: var(--emerald); border-color: transparent; box-shadow: 0 0 15px rgba(16, 185, 129, 0.3); transform: scale(1.3); }
+        .label.rejected.active .dot { background: #ef4444; box-shadow: 0 0 15px rgba(239, 68, 68, 0.3); }
 
-        .no-data { padding: 4rem; text-align: center; border-radius: 2rem; }
-        .no-data h3 { color: var(--light); margin-bottom: 1rem; }
+        .no-data { 
+            padding: 5rem; text-align: center; border-radius: 3rem; 
+            background: rgba(255, 255, 255, 0.7) !important;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+        }
+        .no-data h3 { color: var(--slate-900); margin-bottom: 1rem; font-size: 1.8rem; font-weight: 800; }
+        .no-data p { color: #64748b; font-size: 1.1rem; }
       `}</style>
         </div>
     );

@@ -111,14 +111,69 @@ const Profile = () => {
             </div>
 
             <style>{`
-        .profile-page { padding-top: 2rem; }
-        .profile-header { padding: 2rem; margin-bottom: 2rem; }
-        .profile-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
-        .profile-section { padding: 2rem; }
-        .profile-section h3 { margin-bottom: 1.5rem; color: var(--primary); }
-        .form-group { margin-bottom: 1rem; }
-        input, textarea { width: 100%; padding: 0.75rem; border-radius: 0.5rem; border: 1px solid #e2e8f0; }
-        textarea { height: 100px; resize: none; }
+        .profile-page { padding-top: 2rem; padding-bottom: 4rem; color: var(--slate-800); }
+        .profile-header { 
+            padding: 3rem; margin-bottom: 3rem; border-radius: 2rem; 
+            background: rgba(255, 255, 255, 0.5) !important;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            box-shadow: 0 40px 100px -20px rgba(15, 23, 42, 0.05);
+        }
+        .profile-header h1 { color: var(--slate-900); font-weight: 800; letter-spacing: -1px; }
+        .profile-header p { color: #64748b; font-size: 1.1rem; }
+
+        .profile-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem; }
+        .profile-section { 
+            padding: 3rem; border-radius: 2.5rem; 
+            background: rgba(255, 255, 255, 0.7) !important;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            box-shadow: 0 20px 40px -10px rgba(15, 23, 42, 0.05);
+        }
+        .profile-section h3 { margin-bottom: 2rem; color: var(--slate-900); font-weight: 800; font-size: 1.6rem; border-bottom: 3px solid var(--emerald); display: inline-block; padding-bottom: 0.5rem; }
+        
+        .form-group { margin-bottom: 1.75rem; }
+        label { display: block; margin-bottom: 0.8rem; font-weight: 700; color: #64748b; font-size: 0.95rem; text-transform: uppercase; letter-spacing: 0.5px; }
+        input, textarea { 
+          width: 100%; 
+          padding: 1.1rem; 
+          border: 1px solid rgba(0, 0, 0, 0.05); 
+          border-radius: 1rem; 
+          background: rgba(255, 255, 255, 0.8); 
+          color: var(--slate-900); 
+          font-size: 1rem;
+          transition: all 0.3s ease;
+        }
+        input:focus, textarea:focus {
+          outline: none;
+          border-color: var(--emerald);
+          background: white;
+          box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.08);
+        }
+        textarea { height: 120px; resize: none; line-height: 1.6; }
+        
+        .btn-primary { 
+          padding: 1.1rem 2.5rem; 
+          font-weight: 800; 
+          border-radius: 99px; 
+          font-size: 1rem;
+        }
+        .btn-secondary {
+          background: rgba(168, 85, 247, 0.1);
+          border: 1.5px solid rgba(168, 85, 247, 0.2);
+          color: var(--amethyst);
+          padding: 1rem 2rem;
+          border-radius: 99px;
+          font-weight: 800;
+          transition: all 0.3s;
+          display: inline-block;
+          text-decoration: none;
+          text-align: center;
+        }
+        .btn-secondary:hover {
+          background: var(--amethyst);
+          color: white;
+          transform: translateY(-2px);
+          box-shadow: 0 10px 20px -5px rgba(168, 85, 247, 0.4);
+        }
       `}</style>
         </div>
     );

@@ -84,20 +84,41 @@ const AdminJobManagement = () => {
             </div>
 
             <style>{`
-        .admin-jobs-page { padding-top: 2rem; }
-        .page-header { padding: 2rem; margin-bottom: 2rem; }
-        .table-container { padding: 1rem; overflow-x: auto; }
+        .admin-jobs-page { padding-top: 2rem; padding-bottom: 4rem; }
+        .page-header { 
+            padding: 3.5rem; margin-bottom: 4rem; border-radius: 2.5rem; 
+            background: rgba(255, 255, 255, 0.5) !important;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            box-shadow: 0 40px 100px -20px rgba(15, 23, 42, 0.05);
+        }
+        .page-header h1 { color: var(--slate-900); font-weight: 800; letter-spacing: -1px; }
+        .page-header p { color: #64748b; font-size: 1.1rem; }
+
+        .btn-export { background: rgba(168, 85, 247, 0.1); color: var(--amethyst); border: 1.5px solid rgba(168, 85, 247, 0.2); padding: 0.8rem 1.5rem; border-radius: 99px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px; transition: all 0.3s; }
+        .btn-export:hover { background: var(--amethyst); color: white; transform: translateY(-2px); box-shadow: 0 10px 20px -5px rgba(168, 85, 247, 0.4); }
+
+        .table-container { 
+            padding: 2rem; border-radius: 2.5rem; overflow: hidden; 
+            background: rgba(255, 255, 255, 0.7) !important;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            box-shadow: 0 20px 40px -10px rgba(15, 23, 42, 0.05);
+        }
         .admin-table { width: 100%; border-collapse: collapse; }
-        .admin-table th, .admin-table td { padding: 1.25rem 1rem; text-align: left; border-bottom: 1px solid #f1f5f9; }
+        .admin-table th, .admin-table td { padding: 1.5rem 1rem; text-align: left; border-bottom: 1px solid rgba(0, 0, 0, 0.05); }
+        .admin-table th { color: #64748b; font-weight: 700; text-transform: uppercase; font-size: 0.85rem; letter-spacing: 1px; }
+        .admin-table td { color: var(--slate-800); font-size: 1rem; }
+        .admin-table td strong { color: var(--slate-900); font-weight: 700; font-size: 1.1rem; }
         
-        .status-badge { padding: 0.25rem 0.6rem; border-radius: 4px; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; }
-        .status-badge.open { background: #dcfce7; color: #166534; }
-        .status-badge.closed { background: #fee2e2; color: #991b1b; }
+        .status-badge { padding: 0.4rem 1rem; border-radius: 99px; font-size: 0.75rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px; }
+        .status-badge.open { background: rgba(16, 185, 129, 0.1); color: var(--emerald); border: 1px solid rgba(16, 185, 129, 0.1); }
+        .status-badge.closed { background: rgba(239, 68, 68, 0.1); color: #ef4444; border: 1px solid rgba(239, 68, 68, 0.1); }
         
-        .actions-cell { display: flex; gap: 0.5rem; }
-        .btn-small { padding: 0.4rem 0.8rem; border-radius: 4px; border: 1px solid #e2e8f0; cursor: pointer; font-size: 0.8rem; font-weight: 600; }
-        .btn-success { background: var(--success); color: white; border: none; }
-        .btn-error { background: var(--error); color: white; border: none; }
+        .actions-cell { display: flex; gap: 1rem; }
+        .btn-small { padding: 0.6rem 1.2rem; border-radius: 99px; border: 1.5px solid transparent; cursor: pointer; font-size: 0.8rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px; transition: all 0.3s; }
+        .btn-success { background: rgba(16, 185, 129, 0.1); color: var(--emerald); border-color: rgba(16, 185, 129, 0.2); }
+        .btn-success:hover { background: var(--emerald); color: white; }
+        .btn-error { background: rgba(239, 68, 68, 0.1); color: #ef4444; border-color: rgba(239, 68, 68, 0.2); }
+        .btn-error:hover { background: #ef4444; color: white; }
       `}</style>
         </div>
     );

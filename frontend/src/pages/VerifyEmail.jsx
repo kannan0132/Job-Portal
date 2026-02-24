@@ -39,10 +39,18 @@ const VerifyEmail = () => {
             </div>
 
             <style>{`
-        .auth-container { display: flex; justify-content: center; align-items: center; min-height: 80vh; text-align: center; }
-        .auth-card { padding: 3rem; width: 100%; max-width: 500px; }
-        h2 { margin-bottom: 1rem; }
-        p { margin-bottom: 2rem; color: var(--gray); }
+        .auth-container { display: flex; justify-content: center; align-items: center; min-height: 85vh; padding: 2rem; text-align: center; }
+        .auth-card { 
+            padding: 4rem; width: 100%; max-width: 500px; border-radius: 2.5rem; 
+            background: rgba(255, 255, 255, 0.7) !important;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            box-shadow: 0 40px 100px -20px rgba(15, 23, 42, 0.1);
+        }
+        h2 { margin-bottom: 1rem; color: var(--slate-900); font-weight: 800; font-size: 2.2rem; letter-spacing: -1px; }
+        p { margin-bottom: 2.5rem; color: #64748b; font-size: 1.1rem; line-height: 1.6; }
+        a { color: var(--emerald); font-weight: 700; text-decoration: none; transition: all 0.3s; }
+        a:hover { color: var(--amethyst); }
+        .btn-primary { padding: 1.1rem 2.5rem; font-size: 1.1rem; font-weight: 800; border-radius: 99px; display: inline-block; }
       `}</style>
         </div>
     );

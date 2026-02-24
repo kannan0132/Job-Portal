@@ -43,14 +43,39 @@ const ForgotPassword = () => {
             </div>
 
             <style>{`
-        .auth-container { display: flex; justify-content: center; align-items: center; min-height: 80vh; }
-        .auth-card { padding: 2.5rem; width: 100%; max-width: 400px; }
-        .success-message { background: #dcfce7; color: #166534; padding: 1rem; border-radius: 0.5rem; margin-bottom: 1rem; }
-        .form-group { margin-bottom: 1.25rem; }
-        label { display: block; margin-bottom: 0.5rem; }
-        input { width: 100%; padding: 0.75rem; border-radius: 0.5rem; border: 1px solid #e2e8f0; }
-        .w-full { width: 100%; }
-        .auth-footer { margin-top: 1.5rem; text-align: center; }
+        .auth-container { display: flex; justify-content: center; align-items: center; min-height: 85vh; padding: 2rem; }
+        .auth-card { 
+            padding: 3.5rem; width: 100%; max-width: 420px; border-radius: 2.5rem; text-align: center; 
+            background: rgba(255, 255, 255, 0.7) !important;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            box-shadow: 0 40px 100px -20px rgba(15, 23, 42, 0.1);
+        }
+        h2 { margin-bottom: 0.5rem; color: var(--slate-900); font-weight: 800; font-size: 2rem; letter-spacing: -1px; }
+        p { color: #64748b; margin-bottom: 2.5rem; font-size: 1rem; }
+        .success-message { background: rgba(16, 185, 129, 0.08); color: var(--emerald); padding: 1.5rem; border-radius: 1rem; margin-bottom: 1.5rem; font-weight: 700; border: 1px solid rgba(16, 185, 129, 0.15); }
+        .form-group { margin-bottom: 1.5rem; text-align: left; }
+        label { display: block; margin-bottom: 0.6rem; font-weight: 600; color: #64748b; font-size: 0.9rem; }
+        input {
+          width: 100%;
+          padding: 1rem;
+          border-radius: 1rem;
+          background: rgba(255, 255, 255, 0.8);
+          border: 1px solid rgba(0, 0, 0, 0.05);
+          color: var(--slate-900);
+          font-size: 1rem;
+          font-weight: 600;
+          transition: all 0.3s;
+        }
+        input:focus {
+          border-color: var(--emerald);
+          background: white;
+          box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.08);
+          outline: none;
+        }
+        .w-full { width: 100%; margin-top: 1rem; padding: 1rem; font-size: 1.1rem; }
+        .auth-footer { margin-top: 2rem; text-align: center; font-size: 0.95rem; color: #64748b; }
+        .auth-footer a { color: var(--emerald); font-weight: 700; text-decoration: none; transition: all 0.3s; }
+        .auth-footer a:hover { color: var(--amethyst); }
       `}</style>
         </div>
     );
